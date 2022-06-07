@@ -18,6 +18,8 @@ where ``<source_host>:<source_port>`` is the hostname and port for the Elasticse
 ## Migration of indices
 The migration of data depends on the Elasticsearch REST endpoints being available for a command line tool like ``curl``, or a browser add-on like ``Postman``. This applies to both the source (Elasticsearch 6.8.4) and the target (Elasticsearch 8.2). The Phoebus Olog service is not involved in the data migration process.
 
+During the migration process no other clients/services should be connected to the Elasticsearch source and target instances.
+
 Use the following ``curl`` commands to migrate Phoebus Olog indices:
 
 ```
@@ -65,6 +67,26 @@ curl -H 'Content-Type: application/json' -XPOST http://<target_host>:<target_por
   }
 }'
 ```
+
+The ``olog_sequence`` index is migrated like so:
+
+1. Find the log entry with the highest ``id`` value. This integer field in each log entry document is unique and incremented for each new entry. In most cases the last added log entry should have the highest value of the ``id`` field, but this is not guaranteed as data might have been added to the ``olog_log`` index from other Elasticsearch clients. In the following the highest value of the ``id`` field is referred to as ``max_id``.
+2. In order to update the ``olog_sequence`` index to reflect ``max_id``, execute a script like:
+```
+#!/bin/bash
+
+i=0
+
+while [ $i -le $1 ]
+do
+    echo $i
+    timestamp=`date +%s.%N`
+    data='{"createDate":'$timestamp'}'
+    curl -X POST -H 'Content-Type: application/json' http://<target_host>:<target_port>/olog_sequence/_doc?refresh=true -d ''"$data"''
+    i=`expr $i + 1`
+done
+``` 
+Here $1 is the first argument to the script, and must have the value ``max_id + 1``.
 
 
 
