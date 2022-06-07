@@ -88,6 +88,8 @@ done
 ``` 
 Here $1 is the first argument to the script, and must have the value ``max_id + 1``. **NOTE:** On Mac OS the ``date`` command will not return a timestamp on the required format. Use ``gdate`` instead, which can be installed through ``brew install gnu-time`` or ``brew install coreutils``.
 
+**NOTE:** The ``olog_sequence`` index **must** be up-to-date before adding new log entries to through the Phoebus Olog service.
+
 
 
 
