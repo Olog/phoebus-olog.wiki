@@ -79,9 +79,10 @@ i=0
 
 while [ $i -le $1 ]
 do
+    echo $i of $1
     timestamp=`date +%s.%N`
     data='{"createDate":'$timestamp'}'
-    curl -X POST -H 'Content-Type: application/json' http://<target_host>:<target_port>/olog_sequence/_doc?refresh=true -d ''"$data"''
+    curl -X POST -H 'Content-Type: application/json' http://<target_host>:<target_port>/olog_sequence/_doc?refresh=true -d ''"$data"'' > /dev/null 2>&1
     i=`expr $i + 1`
 done
 ``` 
