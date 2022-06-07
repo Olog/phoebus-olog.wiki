@@ -79,7 +79,6 @@ i=0
 
 while [ $i -le $1 ]
 do
-    echo $i
     timestamp=`date +%s.%N`
     data='{"createDate":'$timestamp'}'
     curl -X POST -H 'Content-Type: application/json' http://<target_host>:<target_port>/olog_sequence/_doc?refresh=true -d ''"$data"''
