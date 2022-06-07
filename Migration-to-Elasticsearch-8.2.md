@@ -75,7 +75,7 @@ The ``olog_sequence`` index is migrated like so:
 ```
 #!/bin/bash
 
-i=0
+i=1
 
 while [ $i -le $1 ]
 do
