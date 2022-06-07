@@ -10,7 +10,8 @@ xpack.security.enabled: false
 discovery.type: single-node
 reindex.remote.whitelist: ["<source_host>:<source_port>"]
 ```
-where <source_host>:<source_port> is the hostname and port for the Elasticsearch 6.8.4 instance.
+where ``<source_host>:<source_port>`` is the hostname and port for the Elasticsearch 6.8.4 instance.
+
 3. Start Elasticsearch 8.2.
 4. Install and start the (updated) Phoebus Olog service. This will create the required indices and document templates.
 
