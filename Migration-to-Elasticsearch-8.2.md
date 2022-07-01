@@ -74,7 +74,7 @@ Execute a POST request to the source host to force and update of the sequence nu
 ```
 >curl -X POST -H "Content-Type: application/json" \
 -d '{"0":"class org.elasticsearch.common.xcontent.XContentType"}' \
-http://<source_host>:<source_port>/olog_sedquence/olog_sequence/id
+http://<source_host>:<source_port>/olog_sequence/olog_sequence/id
 ```
 The response should be something like:
 ```
