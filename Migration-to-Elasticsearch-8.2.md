@@ -70,7 +70,12 @@ curl -H 'Content-Type: application/json' -XPOST http://<target_host>:<target_por
 
 The ``olog_sequence`` index is migrated like so:
 
-1. Find the log entry with the highest ``id`` value. This integer field in each log entry document is unique and incremented for each new entry. In most cases the last added log entry should have the highest value of the ``id`` field, but this is not guaranteed as data might have been added to the ``olog_log`` index from other Elasticsearch clients. In the following the highest value of the ``id`` field is referred to as ``max_id``.
+1. Execute a POST request to the source host to force and update of the sequence number:
+```
+>curl -X POST -H "Content-Type: application/json" \
+-d ''{"0":"class org.elasticsearch.common.xcontent.XContentType"}' \
+http://<source_host>:<source_port>/olog_sedquence/olog_sequence/id
+```
 2. In order to update the ``olog_sequence`` index to reflect ``max_id``, execute a script like:
 ```
 #!/bin/bash
