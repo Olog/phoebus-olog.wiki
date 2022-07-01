@@ -70,7 +70,7 @@ curl -H 'Content-Type: application/json' -XPOST http://<target_host>:<target_por
 
 The ``olog_sequence`` index is migrated like so:
 
-1. Execute a POST request to the source host to force and update of the sequence number:
+Execute a POST request to the source host to force and update of the sequence number:
 ```
 >curl -X POST -H "Content-Type: application/json" \
 -d '{"0":"class org.elasticsearch.common.xcontent.XContentType"}' \
@@ -81,7 +81,8 @@ The response should be something like:
 {"_index":"olog_sequence","_type":"olog_sequence","_id":"id","_version":168,"result":"updated","_shards":{"total":2,"successful":1,"failed":0},"_seq_no":172,"_primary_term":33}
 ```
 Here the value of "_version" is the current highest sequence number, in the following referred to as ``max_id``.
-2. In order to update the ``olog_sequence`` index on the target host to reflect ``max_id``, execute a script like:
+
+In order to update the ``olog_sequence`` index on the target host to reflect ``max_id``, execute a script like:
 ```
 #!/bin/bash
 
