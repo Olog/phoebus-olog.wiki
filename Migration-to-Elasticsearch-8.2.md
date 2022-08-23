@@ -1,7 +1,5 @@
 During Q2 2022 the project has identified tasks needed to update the service to use Elasticsearch version 8.2, and to migrate existing data.
 
-**WARNING!!!** Currently the code base does **NOT** support Elasticsearch 8.2. When the code base has been updated, this warning notice will be removed. Until then update and migration **cannot be performed**.
-
 ## Preparations
 1. Install Elasticsearch version 8.2 on some host.
 2. Edit the config/elasticsearch.yml file to add:
